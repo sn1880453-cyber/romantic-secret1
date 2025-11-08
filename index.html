@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Secret Message 💌</title>
+  <style>
+    body {
+      background: radial-gradient(circle, #ffb6c1, #ff69b4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 28px;
+      margin-bottom: 20px;
+    }
+
+    input {
+      padding: 10px;
+      border-radius: 10px;
+      border: none;
+      text-align: center;
+      margin: 10px;
+    }
+
+    button {
+      background: #fff;
+      color: #ff69b4;
+      padding: 10px 20px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #ffe6f0;
+    }
+
+    .rose {
+      font-size: 50px;
+      animation: pulse 2s infinite;
+      margin-top: 10px;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+      100% { transform: scale(1); }
+    }
+
+    .message-box {
+      background: rgba(255, 255, 255, 0.2);
+      padding: 20px;
+      border-radius: 20px;
+      backdrop-filter: blur(5px);
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <h1>🌹 Secret Love Message 🌹</h1>
+  <input type="password" id="password" placeholder="اكتب كلمة السر هنا 💕">
+  <button onclick="checkPassword()">Open Message 💌</button>
+  <div class="rose">🌹</div>
+  <div id="messageBox" class="message-box"></div>
+
+  <script>
+    const secretPassword = "iloveyou"; // غير كلمة السر هنا
+    const secretMessage = "You are my favorite person in the world ❤️"; // غير الرسالة هنا
+
+    function checkPassword() {
+      const input = document.getElementById("password").value;
+      const messageBox = document.getElementById("messageBox");
+
+      if (input === secretPassword) {
+        messageBox.style.display = "block";
+        messageBox.innerHTML = `<p>${secretMessage}</p>`;
+      } else {
+        alert("❌ كلمة السر غلط، جرب تاني!");
+      }
+    }
+  </script>
+</body>
+</html>
